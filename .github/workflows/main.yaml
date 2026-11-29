@@ -22,7 +22,11 @@ jobs:
       
       - name: Read userkey & Login  #读取账号并登录
         env: 
-          userKeys: ${{ toJson(secrets) }}   # 由secrets 提供userkey
+          USERKEY_AXING: ${{ secrets.USERKEY_AXING }}
+          USERKEY_BAIYIN: ${{ secrets.USERKEY_BAIYIN }}
+          USERKEY_NIUNIU1: ${{ secrets.USERKEY_NIUNIU1 }}
+          USERKEY_NIUNIU2: ${{ secrets.USERKEY_NIUNIU2 }}
+          USERKEY_WANGRI: ${{ secrets.USERKEY_WANGRI }}
         run: python Login.py
         
       - name: Commit & Push  #更新仓库保持活跃

@@ -1,5 +1,4 @@
-import json
-import os, re, random, requests
+import os, random, requests
 
 with open("UA.txt", "r") as f:
     lines = f.readlines()
@@ -41,10 +40,6 @@ def login_by_authkey(userKey):
         print("login popup status:", login_popup.status_code)
 
 if __name__ == '__main__':
-    userKeys = json.loads(os.environ['userKeys'])
-    #os.system("echo %s | openssl enc -e -aes-256-cbc -a -pbkdf2 -iter 5 -k 'abc'" %(userKeys['AUTH_KEY_PIPI2']))    #userKey丢了可以加密输出来找回
-    pattern = re.compile(r'USERKEY_.*')                #匹配secrets中的userKey
-    for item in userKeys.keys():
-        if pattern.match(item):
-            userKey = userKeys[item]
-            login_by_authkey(userKey) 
+    for name, userKey in os.environ.items():
+        if name.startswith('USERKEY_') and userKey:
+            login_by_authkey(userKey)
